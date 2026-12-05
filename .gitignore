@@ -1,0 +1,51 @@
+# Python environments, caches, and build outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+venev/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Credentials, local configuration, diagnostic logs, and backups
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.local/
+nfc_backup_*/
+/sys/
+*.bak
+
+# Editor and OS state
+.idea/
+.vscode/
+.cursor/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Machine-specific troubleshooting and process-management scripts
+/nfc_cable_test.py
+/nfc_diagnose.py
+/nfc_deep_test.py
+/run_nfc_test.ps1
+/run_nfc_test.sh
+/kill.sh
+/ystemctl*
+
+# Media exports not used by the checkout application
+/assets/voices/*.mp3
+/assets/voices/*.mp4
+/assets/voices/Shop Scanner.wav
+/assets/voices/milk_1.wav
+/assets/voices/grapes.wav
+/assets/Screenshot*.png
+/assets/image_bytes/unicorn_raster.bin
+/assets/unicorn.png

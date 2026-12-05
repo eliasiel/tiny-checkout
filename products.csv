@@ -1,0 +1,31 @@
+product_name,barcode,emoji,sound_path,price
+Apple,1234567890123,🍎,assets/voices/apple.wav,5.00
+Banana,2345678901234,🍌,assets/voices/banana.wav,3.00
+Grape,3456789012345,🍇,assets/voices/grape.wav,4.00
+Burger,4567890123456,🍔,assets/voices/burger.wav,12.00
+Fries,5678901234567,🍟,assets/voices/fries.wav,6.00
+Pizza,6789012345678,🍕,assets/voices/pizza.wav,10.00
+Sushi,7890123456789,🍣,assets/voices/sushi.wav,15.00
+Ramen,8901234567890,🍜,assets/voices/ramen.wav,9.00
+Donut,9012345678901,🍩,assets/voices/donut.wav,4.50
+eggs,7290003148714,🍳,assets/voices/eggs.wav,7.00
+Milk,1111111111111,🥛,assets/voices/milk_1.wav,6.50
+Bread,2222222222222,🍞,assets/voices/bread.wav,5.00
+Cheese,3333333333333,🧀,assets/voices/cheese.wav,8.00
+Chicken,4444444444444,🍗,assets/voices/chicken.wav,18.00
+Fish,5555555555555,🐟,assets/voices/fish.wav,16.00
+Carrot,6666666666666,🥕,assets/voices/carrot.wav,2.50
+Tomato,7777777777777,🍅,assets/voices/tomato.wav,3.50
+Watermelon,8888888888888,🍉,assets/voices/watermelon.wav,12.00
+Ice Cream,9999999999999,🍦,assets/voices/icecream.wav,7.00
+Coffee,1010101010101,☕,assets/voices/coffee.wav,4.00
+Tea,2020202020202,🍵,assets/voices/tea.wav,3.50
+Orange,3030303030303,🍊,assets/voices/orange.wav,4.00
+Pear,4040404040404,🍐,assets/voices/pear.wav,4.50
+Strawberry,5050505050505,🍓,assets/voices/strawberry.wav,5.00
+Avocado,6060606060606,🥑,assets/voices/avocado.wav,7.00
+Broccoli,7070707070707,🥦,assets/voices/broccoli.wav,3.00
+Corn,8080808080808,🌽,assets/voices/corn.wav,2.80
+Peach,9090909090909,🍑,assets/voices/peach.wav,5.50
+Hot Dog,1212121212121,🌭,assets/voices/hotdog.wav,8.00
+Cookie,7290115864847,🍪,assets/voices/cookie.wav,3.50

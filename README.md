@@ -2,6 +2,8 @@
 
 A Raspberry Pi pretend-play checkout that connects a barcode scanner, a graphical shopping cart, an NFC reader, and a thermal receipt printer. Children can scan toy groceries or choose products from an emoji grid, hear product names, and complete a simulated checkout by tapping a tag.
 
+![Toy Supermarket workstation with display, PN532 reader, barcode scanner, keypad, and receipt printer](docs/images/workstation.png)
+
 **This is a toy checkout.** It does not charge cards, verify a PIN, or process financial transactions. Any compatible NFC tag detected by the reader completes the pretend payment.
 
 ## Features
@@ -106,7 +108,7 @@ Next improvements include hardware-resource cleanup between repeated checkouts, 
 
 ## Demonstration
 
-No verified application screenshots or hardware photographs are included yet. Useful captures are the cart screen, emoji picker, NFC checkout, and a completed printed receipt. The illustration files under `assets/` are receipt artwork, not application screenshots.
+The workstation image above shows the checkout display, PN532 reader, barcode scanner, keypad, and receipt printer. Additional useful captures are the emoji picker and NFC checkout flow. The illustration files under `assets/` are receipt artwork.
 
 ## Licensing
 

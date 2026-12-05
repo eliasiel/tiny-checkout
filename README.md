@@ -108,7 +108,21 @@ Next improvements include hardware-resource cleanup between repeated checkouts, 
 
 ## Demonstration
 
-The workstation image above shows the checkout display, PN532 reader, barcode scanner, keypad, and receipt printer. Additional useful captures are the emoji picker and NFC checkout flow. The illustration files under `assets/` are receipt artwork.
+The workstation image above shows the checkout display, PN532 reader, barcode scanner, keypad, and receipt printer. The following captures show the application in use.
+
+### Empty cart
+
+![Checkout ready for products](docs/images/empty-cart.png)
+
+### Shopping cart
+
+![Scanned products with their prices and cart subtotal](docs/images/shopping-cart.png)
+
+### NFC checkout
+
+![Pretend payment prompt waiting for an NFC tag](docs/images/nfc-payment.png)
+
+The NFC screen is part of the simulated payment flow; no real payment is processed. The illustration files under `assets/` are receipt artwork.
 
 ## Licensing
 

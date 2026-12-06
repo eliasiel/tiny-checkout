@@ -1,5 +1,5 @@
 import FreeSimpleGUI as sg
-from config import VOICE_DIR as _VOICE_DIR
+from toysupermarket.config import VOICE_DIR as _VOICE_DIR
 
 
 WINDOW_TITLE = "Cart Management System"

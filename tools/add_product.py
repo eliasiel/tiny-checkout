@@ -2,7 +2,7 @@ import csv
 import FreeSimpleGUI as sg
 import requests
 import os
-from config import CATALOG_PATH
+from toysupermarket.config import CATALOG_PATH
 
 CSV_FILE = CATALOG_PATH
 

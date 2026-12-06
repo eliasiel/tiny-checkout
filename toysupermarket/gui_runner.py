@@ -1,12 +1,12 @@
 import FreeSimpleGUI as sg
 import subprocess
 import sys
-from config import PROJECT_ROOT
-from defs import *
+from toysupermarket.config import PROJECT_ROOT
+from toysupermarket.defs import *
 import threading
-from utils import kill_dups
+from toysupermarket.utils import kill_dups
 
-kill_dups('gui_runner.py')
+kill_dups('toysupermarket.gui_runner')
 pad_x = int(WINDOW_SIZE[0] * 0.25)
 pad_y = int(WINDOW_SIZE[1] * 0.25)
 layout = [
@@ -45,7 +45,7 @@ def start_main_app():
     # Accept done_event for signaling
     import time
     def _start(done_event=None):
-        subprocess.Popen([sys.executable, str(PROJECT_ROOT / 'main.py')], cwd=PROJECT_ROOT)
+        subprocess.Popen([sys.executable, '-m', 'toysupermarket'], cwd=PROJECT_ROOT)
         time.sleep(2.5)  # Simulate work, or replace with actual wait logic
         if done_event:
             done_event.set()

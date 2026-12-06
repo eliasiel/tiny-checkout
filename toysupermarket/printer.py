@@ -1,5 +1,5 @@
 import subprocess
-from config import PRINTER_NAME, STORE_NAME, RECEIPT_LOGO
+from toysupermarket.config import PRINTER_NAME, STORE_NAME, RECEIPT_LOGO
 
 class Printer:
     def __init__(self, printer_name=None):

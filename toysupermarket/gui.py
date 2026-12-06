@@ -1,13 +1,13 @@
 
 import FreeSimpleGUI as sg
-from products import Products
-from defs import *
-from utils import *
+from toysupermarket.products import Products
+from toysupermarket.defs import *
+from toysupermarket.utils import *
 import time
 import threading
-from pn532_common import connect_pn532, prepare_reader, poll_once
-from nfc_log import nfc_log
-from printer import Printer
+from toysupermarket.pn532_common import connect_pn532, prepare_reader, poll_once
+from toysupermarket.nfc_log import nfc_log
+from toysupermarket.printer import Printer
 
 
 products = Products()

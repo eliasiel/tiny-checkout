@@ -15,7 +15,7 @@ Exact Pi model, display, printer model, enclosure dimensions, fasteners, and ass
 
 ## NFC connections selected by the source
 
-`pn532_common.py` creates `busio.SPI(board.SCK, board.MOSI, board.MISO)`, with chip select `board.D8` and reset `board.D6`. These are the software pin identifiers; confirm their mapping against your Pi board and PN532 module documentation before wiring. Configure the module for SPI and enable SPI on the Pi.
+`toysupermarket/pn532_common.py` creates `busio.SPI(board.SCK, board.MOSI, board.MISO)`, with chip select `board.D8` and reset `board.D6`. These are the software pin identifiers; confirm their mapping against your Pi board and PN532 module documentation before wiring. Configure the module for SPI and enable SPI on the Pi.
 
 The module's exact power input, logic-level tolerances, selector/jumper layout, and the complete assembly's current budget are not established by this repository. Use the actual component specifications; do not infer a supply connection from the software pin names. Disconnect power before changing wiring, and power the printer according to its manufacturer's requirements.
 

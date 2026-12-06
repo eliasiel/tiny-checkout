@@ -1,7 +1,7 @@
-import os
+from toysupermarket.config import PROJECT_ROOT
 from datetime import datetime
 
-LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nfc.log")
+LOG_PATH = PROJECT_ROOT / "nfc.log"
 
 
 def nfc_log(source, message):

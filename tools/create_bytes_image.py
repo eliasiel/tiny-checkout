@@ -1,5 +1,5 @@
 from PIL import Image
-import io
+from toysupermarket.config import PROJECT_ROOT
 
 def image_to_escpos_raster(path, max_width=400) -> bytes:
     """Convert an image to ESC/POS raster format (GS v 0)."""
@@ -31,13 +31,12 @@ def image_to_escpos_raster(path, max_width=400) -> bytes:
 
 # === Example usage ===
 if __name__ == "__main__":
-    image_path = "assets/Unicorn's Cheerful Shopping Adventure.png"
+    image_path = PROJECT_ROOT / "assets/Unicorn's Cheerful Shopping Adventure.png"
     img_bytes = image_to_escpos_raster(image_path)
-    image_name = image_path.split("/")[-1]
-    image_name = image_name.split(".")[0]
+    image_name = image_path.stem
 
     # Save to file
-    with open(f"assets/image_bytes/{image_name}_raster.bin", "wb") as f:
+    with open(PROJECT_ROOT / f"assets/image_bytes/{image_name}_raster.bin", "wb") as f:
         f.write(img_bytes)
 
     print(f"✅ Saved {image_name}_raster.bin ({len(img_bytes)} bytes)")

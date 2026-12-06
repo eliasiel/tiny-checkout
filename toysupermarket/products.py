@@ -1,6 +1,6 @@
 import csv
 from pathlib import Path
-from config import CATALOG_PATH, VOICE_DIR, project_path
+from toysupermarket.config import CATALOG_PATH, VOICE_DIR, project_path
 
 class Products:
     def __init__(self, catalog_path=None):

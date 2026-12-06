@@ -2,6 +2,7 @@
 import csv
 import importlib.util
 import os
+import runpy
 from pathlib import Path
 import sys
 import tempfile
@@ -9,9 +10,18 @@ import types
 import unittest
 from unittest.mock import Mock, patch
 
-from config import PROJECT_ROOT, VOICE_DIR
-from products import Products
-from printer import Printer
+from toysupermarket.config import PROJECT_ROOT, VOICE_DIR
+from toysupermarket.products import Products
+from toysupermarket.printer import Printer
+
+
+class PackageEntryTests(unittest.TestCase):
+    def test_module_entry_point_opens_checkout(self):
+        gui = types.ModuleType('toysupermarket.gui')
+        gui.run_gui = Mock()
+        with patch.dict(sys.modules, {'toysupermarket.gui': gui}):
+            runpy.run_module('toysupermarket', run_name='__main__')
+        gui.run_gui.assert_called_once_with()
 
 
 class CatalogTests(unittest.TestCase):
@@ -70,7 +80,7 @@ class ReceiptTests(unittest.TestCase):
         self.assertIn(b'SUBTOTAL: 0.00', data)
 
     def test_print_uses_selected_queue_without_real_printing(self):
-        with patch('printer.subprocess.run') as run, patch.object(Printer, 'load_image_bytes', return_value=b''):
+        with patch('toysupermarket.printer.subprocess.run') as run, patch.object(Printer, 'load_image_bytes', return_value=b''):
             Printer('test-queue').print_data([])
         self.assertEqual(run.call_args_list[0].args[0], ['cancel', '-a', 'test-queue'])
         self.assertEqual(run.call_args_list[1].args[0], ['lp', '-d', 'test-queue', '-o', 'raw'])
@@ -92,7 +102,7 @@ class NfcPollingTests(unittest.TestCase):
         digital.Direction = Mock()
         package = types.ModuleType('adafruit_pn532')
         package.spi = types.ModuleType('adafruit_pn532.spi')
-        self.module = load_isolated('nfc_under_test', 'pn532_common.py', {
+        self.module = load_isolated('nfc_under_test', 'toysupermarket/pn532_common.py', {
             'board': types.ModuleType('board'), 'busio': types.ModuleType('busio'),
             'digitalio': digital, 'adafruit_pn532': package, 'adafruit_pn532.spi': package.spi,
         })
@@ -123,7 +133,7 @@ class NfcPollingTests(unittest.TestCase):
 class EmojiLookupTests(unittest.TestCase):
     def setUp(self):
         self.requests = Mock()
-        self.module = load_isolated('product_entry_under_test', 'add_product.py', {
+        self.module = load_isolated('product_entry_under_test', 'tools/add_product.py', {
             'FreeSimpleGUI': types.ModuleType('FreeSimpleGUI'), 'requests': self.requests,
         })
 

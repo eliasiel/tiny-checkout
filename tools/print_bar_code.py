@@ -4,7 +4,7 @@ from PIL import Image
 import barcode
 from barcode.writer import ImageWriter
 
-from toysupermarket.config import PRINTER_NAME
+from tiny_checkout.config import PRINTER_NAME
 
 def generate_barcode_image(data: str) -> bytes:
     """Generate a barcode image and convert to ESC/POS raster format."""

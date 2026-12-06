@@ -6,4 +6,4 @@ xset -dpms
 xset s off
 xset s noblank
 source "$TOY_PROJECT_ROOT/scripts/set_env.sh"
-exec python -m toysupermarket.gui_runner
+exec python -m tiny_checkout.gui_runner

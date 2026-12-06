@@ -1,8 +1,8 @@
 import os
 import sys
 
-from toysupermarket.pn532_common import connect_pn532, scan_for_tag
-from toysupermarket.nfc_log import nfc_log
+from tiny_checkout.pn532_common import connect_pn532, scan_for_tag
+from tiny_checkout.nfc_log import nfc_log
 
 
 def _log(msg):

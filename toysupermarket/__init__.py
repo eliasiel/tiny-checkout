@@ -1,1 +1,0 @@
-"""Toy Supermarket application."""

@@ -1,12 +1,12 @@
 import FreeSimpleGUI as sg
 import subprocess
 import sys
-from toysupermarket.config import PROJECT_ROOT
-from toysupermarket.defs import *
+from tiny_checkout.config import PROJECT_ROOT
+from tiny_checkout.defs import *
 import threading
-from toysupermarket.utils import kill_dups
+from tiny_checkout.utils import kill_dups
 
-kill_dups('toysupermarket.gui_runner')
+kill_dups('tiny_checkout.gui_runner')
 pad_x = int(WINDOW_SIZE[0] * 0.25)
 pad_y = int(WINDOW_SIZE[1] * 0.25)
 layout = [
@@ -28,7 +28,7 @@ layout = [
 ]
 
 window = sg.Window(
-    'Toy Supermarket Launcher',
+    'Tiny Checkout Launcher',
     layout,
     finalize=True,
     resizable=True,
@@ -45,7 +45,7 @@ def start_main_app():
     # Accept done_event for signaling
     import time
     def _start(done_event=None):
-        subprocess.Popen([sys.executable, '-m', 'toysupermarket'], cwd=PROJECT_ROOT)
+        subprocess.Popen([sys.executable, '-m', 'tiny_checkout'], cwd=PROJECT_ROOT)
         time.sleep(2.5)  # Simulate work, or replace with actual wait logic
         if done_event:
             done_event.set()
@@ -66,7 +66,7 @@ while True:
         t.start()
         # Show popup loading bar
         layout = [
-            [sg.Text("Loading Toy Supermarket...", font=("Helvetica", 20))],
+            [sg.Text("Loading Tiny Checkout...", font=("Helvetica", 20))],
             [sg.ProgressBar(100, orientation='h', size=(30, 20), key='-PROG-', bar_color=('green', 'lightgray'))],
             [sg.Button("Exit")]
         ]

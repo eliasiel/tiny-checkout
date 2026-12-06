@@ -1,4 +1,4 @@
-from toysupermarket.config import PROJECT_ROOT
+from tiny_checkout.config import PROJECT_ROOT
 from datetime import datetime
 
 LOG_PATH = PROJECT_ROOT / "nfc.log"

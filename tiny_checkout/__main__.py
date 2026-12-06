@@ -1,4 +1,4 @@
-from toysupermarket.gui import run_gui
+from tiny_checkout.gui import run_gui
 
 if __name__ == "__main__":
     run_gui()

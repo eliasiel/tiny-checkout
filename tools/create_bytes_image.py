@@ -1,5 +1,5 @@
 from PIL import Image
-from toysupermarket.config import PROJECT_ROOT
+from tiny_checkout.config import PROJECT_ROOT
 
 def image_to_escpos_raster(path, max_width=400) -> bytes:
     """Convert an image to ESC/POS raster format (GS v 0)."""

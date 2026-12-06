@@ -1,8 +1,8 @@
-# Toy Supermarket
+# Tiny Checkout
 
 A Raspberry Pi pretend-play checkout that connects a barcode scanner, a graphical shopping cart, an NFC reader, and a thermal receipt printer. Children can scan toy groceries or choose products from an emoji grid, hear product names, and complete a simulated checkout by tapping a tag.
 
-![Toy Supermarket workstation with display, PN532 reader, barcode scanner, keypad, and receipt printer](docs/images/workstation.png)
+![Tiny Checkout workstation with display, PN532 reader, barcode scanner, keypad, and receipt printer](docs/images/workstation.png)
 
 **This is a toy checkout.** It does not charge cards, verify a PIN, or process financial transactions. Any compatible NFC tag detected by the reader completes the pretend payment.
 
@@ -32,7 +32,7 @@ flowchart TD
     CUPS --> Printer[ESC/POS thermal printer]
 ```
 
-The application uses Python, FreeSimpleGUI/Tk, Adafruit Blinka and the PN532 driver, ALSA playback, and CUPS. Configuration is centralized in `toysupermarket/config.py`; catalog and media paths resolve relative to the project rather than a particular user's home directory.
+The application uses Python, FreeSimpleGUI/Tk, Adafruit Blinka and the PN532 driver, ALSA playback, and CUPS. Configuration is centralized in `tiny_checkout/config.py`; catalog and media paths resolve relative to the project rather than a particular user's home directory.
 
 ## Hardware and setup
 
@@ -47,7 +47,7 @@ sudo apt install python3-venv python3-tk alsa-utils cups-client fonts-noto-color
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install -r requirements/pi.txt
-python -m toysupermarket
+python -m tiny_checkout
 ```
 
 These are Raspberry Pi installation instructions; the complete GUI/hardware stack has not been installed or validated on the Windows review host. The requirements preserve the project's existing pinned environment, with the previously missing `psutil` dependency added.
@@ -58,8 +58,8 @@ The default print queue is `CLA58`. Set `TOY_PRINTER` to your configured queue b
 
 ```sh
 export TOY_PRINTER="your-printer-queue"
-export TOY_STORE_NAME="TOY SUPERMARKET"
-python -m toysupermarket
+export TOY_STORE_NAME="TINY CHECKOUT"
+python -m tiny_checkout
 ```
 
 1. Scan a product barcode followed by Enter, or use the product picker.
@@ -71,7 +71,7 @@ python -m toysupermarket
 
 `python -m tools.add_product` opens the catalog editor. Emoji suggestions are optional: set `EMOJI_API_KEY` to use the external emoji service, or leave it unset and enter emoji manually. The checkout itself does not require this API.
 
-For the launcher, run `bash scripts/run_main.sh` in an X11 desktop session. It disables screen blanking and opens the launcher, whose shutdown button can power off the Pi after confirmation. `bash scripts/start_toysupermarket.sh` starts checkout directly after a short desktop-start delay. Update existing autostart or service commands to use the new `scripts/` paths; see [migration notes](docs/development.md#existing-pi-installations).
+For the launcher, run `bash scripts/run_main.sh` in an X11 desktop session. It disables screen blanking and opens the launcher, whose shutdown button can power off the Pi after confirmation. `bash scripts/start_tiny_checkout.sh` starts checkout directly after a short desktop-start delay. Update existing autostart or service commands to use the new `scripts/` paths; see [migration notes](docs/development.md#existing-pi-installations).
 
 ## Tests
 
@@ -89,7 +89,7 @@ Physical barcode scanning, NFC reliability, audio playback, actual receipts, and
 
 | Path | Purpose |
 | --- | --- |
-| `toysupermarket/` | Application package: GUI, catalog loading, NFC, audio, and receipts |
+| `tiny_checkout/` | Application package: GUI, catalog loading, NFC, audio, and receipts |
 | `tools/` | Catalog editor, barcode printing, and receipt-artwork utilities |
 | `scripts/` | Raspberry Pi launcher and environment activation scripts |
 | `data/products.csv` | Example product catalog |

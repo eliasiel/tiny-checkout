@@ -1,8 +1,8 @@
 import FreeSimpleGUI as sg
-from toysupermarket.config import VOICE_DIR as _VOICE_DIR
+from tiny_checkout.config import VOICE_DIR as _VOICE_DIR
 
 
-WINDOW_TITLE = "Cart Management System"
+WINDOW_TITLE = "Tiny Checkout"
 WINDOW_SIZE = sg.Window.get_screen_size()  # Set dynamically to current screen size
 TABLE_HEADINGS = ["Product", "Price"]
 TABLE_KEY = "-TABLE-"

@@ -13,7 +13,7 @@ def project_path(value):
 CATALOG_PATH = project_path(os.environ.get("TOY_CATALOG", "data/products.csv"))
 VOICE_DIR = project_path(os.environ.get("TOY_VOICE_DIR", "assets/voices"))
 PRINTER_NAME = os.environ.get("TOY_PRINTER", "CLA58")
-STORE_NAME = os.environ.get("TOY_STORE_NAME", "TOY SUPERMARKET")
+STORE_NAME = os.environ.get("TOY_STORE_NAME", "TINY CHECKOUT")
 RECEIPT_LOGO = project_path(os.environ.get(
     "TOY_RECEIPT_LOGO", "assets/image_bytes/Unicorn's_Cheerful_Shopping_Adventure_raster.bin"
 ))

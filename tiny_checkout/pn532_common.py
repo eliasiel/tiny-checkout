@@ -6,7 +6,7 @@ import busio
 from digitalio import DigitalInOut, Direction
 import adafruit_pn532.spi as pn532_spi
 
-from toysupermarket.nfc_log import nfc_log
+from tiny_checkout.nfc_log import nfc_log
 
 
 def connect_pn532(source="nfc"):
